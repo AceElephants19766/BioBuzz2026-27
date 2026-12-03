@@ -6,9 +6,20 @@ import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 
 public class Drive extends CommandBase {
 
+    private Gamepad gamepad1;
+    private Drivetrain drivetrain;
 
     public Drive() {
-        addRequirements(Drivetrain.getInstance());
+      Drivetrain drivetrain = Drivetrain.getInstance();
+    }
+
+    private Gamepad gamepad1;
+    private Drivetrain drivetrain;
+
+    public Drive(Drivetrain drivetrain, Gamepad gamepad1) {
+        this.drivetrain = drivetrain;
+        this.gamepad1 = gamepad1;
+        addRequirements(drivetrain);
     }
 
     @Override
