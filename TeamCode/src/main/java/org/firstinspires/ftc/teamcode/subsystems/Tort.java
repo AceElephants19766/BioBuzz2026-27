@@ -26,12 +26,21 @@ public class Tort extends SubsystemBase {
         turretServo.setPosition(position);
     }
 
-    public void setAngle(double angle) {
-        setPosition(rangeInterp(angle/ANGLE_RANGE));
-    }
+
 
     private double rangeInterp(double value) {
         return 0.5 * value + 0.5;
     }
+    // Inside Tort.java
+    public void setAngle(double angle) {
+        double clampedAngle = com.qualcomm.robotcore.util.Range.clip(angle, -ANGLE_RANGE, ANGLE_RANGE);
+        double normalized = clampedAngle / ANGLE_RANGE; // [-1.0, 1.0]
+        double position = com.qualcomm.robotcore.util.Range.clip(0.5 * normalized + 0.5, 0.0, 1.0);
+    setPosition(position);
+}
+
+    public double getPosition() {
+        return turretServo.getPosition();
+}
 
 }
