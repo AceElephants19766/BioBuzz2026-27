@@ -11,7 +11,7 @@ public class Tort extends SubsystemBase {
     private static Tort instance;
 
     private final Servo turretServo;
-    private final double ANGLE_RANGE = 90;
+    private final double ANGLE_RANGE = 270;
 
     public static Tort getInstance() {
         if (instance == null) instance = new Tort();
