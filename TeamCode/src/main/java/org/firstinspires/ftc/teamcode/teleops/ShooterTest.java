@@ -14,7 +14,7 @@ public class ShooterTest extends UpgradedOpMode {
     DcMotorEx shooterMotor;
 
     private final double TICKS_PER_REVOLUTION = 28;
-    private final double RATIO = 20./20.;
+    private final double RATIO = 82./20.;
     private final double SECOND_TO_MINUTE = 60;
 
     @Override

@@ -26,12 +26,11 @@ public class AceTeleOp extends UpgradedOpMode {
     @Override
     public void kojaInit() {
 
-        shooterPID = new ShooterPID(hardwareMap);
+        CommandScheduler.getInstance().setDefaultCommand(Drivetrain.getInstance(), new Drive());
 
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.X).toggleWhenPressed(
-                new ShooterGetToRPM(shooterPID, 2000)
+                new ShooterGetToRPM(-2000)
         );
-        CommandScheduler.getInstance().setDefaultCommand(Drivetrain.getInstance(), new Drive());
 
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).toggleWhenPressed(
                 new ConveyorActivate(), new ConveyorDeactivate()

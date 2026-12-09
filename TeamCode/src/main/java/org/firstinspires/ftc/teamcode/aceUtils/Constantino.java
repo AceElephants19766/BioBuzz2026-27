@@ -12,10 +12,11 @@ public class Constantino {
     public static final String TURRET_SERVO = "TURRET_SERVO";
     public static final String FIRST_CONVEYOR_MOTOR = "FIRST_CONVEYOR_MOTOR";
     public static final String INTAKE_MOTOR = "INTAKE_MOTOR";
+    public static final String SHOOTER_MOTOR = "SHOOTER_MOTOR";
 
     public enum BeginPose {
         FIRST_POS(12.5, 61, 0),
-        SECOND_POS(0, 0, 0);
+        SECOND_POS(12.5, 61, 270);
 
         private final Pose2d pose;
 

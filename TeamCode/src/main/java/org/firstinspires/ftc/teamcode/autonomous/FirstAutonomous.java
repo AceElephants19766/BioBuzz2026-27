@@ -54,7 +54,7 @@ public class FirstAutonomous extends UpgradedOpMode {
                 new SequentialCommandGroup(
                         new InstantCommand(),
                         new ParallelCommandGroup(
-                                new ActionCommand(path2, AutoDrivetrain.getInstance()),
+                                new ActionCommand(path, AutoDrivetrain.getInstance()),
                                 new ConveyorActivate()
                         )
                 )
