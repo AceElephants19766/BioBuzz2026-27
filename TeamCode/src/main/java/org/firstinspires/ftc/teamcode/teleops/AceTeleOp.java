@@ -4,7 +4,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
-import org.firstinspires.ftc.teamcode.Utils;
+
+import org.firstinspires.ftc.teamcode.aceUtils.UpgradedOpMode;
+import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 import org.firstinspires.ftc.teamcode.commands.Drive;
 import org.firstinspires.ftc.teamcode.commands.ShooterGetToRPM;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate;
@@ -17,7 +19,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterPID;
 
 @TeleOp
-public class AceTeleOp extends UpgradedTeleop {
+public class AceTeleOp extends UpgradedOpMode {
 
     private ShooterPID shooterPID;
 

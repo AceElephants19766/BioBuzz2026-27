@@ -1,10 +1,8 @@
-package org.firstinspires.ftc.teamcode.teleops;
+package org.firstinspires.ftc.teamcode.aceUtils;
 
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 
-import org.firstinspires.ftc.teamcode.Utils;
-
-public abstract class UpgradedTeleop extends CommandOpMode {
+public abstract class UpgradedOpMode extends CommandOpMode {
 
     public abstract void kojaInit();
 

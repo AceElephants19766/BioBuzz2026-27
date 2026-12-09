@@ -2,14 +2,14 @@ package org.firstinspires.ftc.teamcode.teleops;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
-import org.firstinspires.ftc.teamcode.Utils;
+import org.firstinspires.ftc.teamcode.aceUtils.UpgradedOpMode;
+import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 
 @TeleOp
-public class ShooterTest extends UpgradedTeleop {
+public class ShooterTest extends UpgradedOpMode {
 
     DcMotorEx shooterMotor;
 

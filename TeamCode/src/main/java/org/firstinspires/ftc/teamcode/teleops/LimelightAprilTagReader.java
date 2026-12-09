@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import java.util.List;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.teamcode.subsystems.limelightProxy;
 
 @TeleOp(name = "Limelight AprilTag Reader")
 public class LimelightAprilTagReader extends LinearOpMode {
@@ -19,6 +20,7 @@ public class LimelightAprilTagReader extends LinearOpMode {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.pipelineSwitch(APRILTAG_PIPELINE);
         limelight.start();
+        limelightProxy.start();
 
         waitForStart();
 

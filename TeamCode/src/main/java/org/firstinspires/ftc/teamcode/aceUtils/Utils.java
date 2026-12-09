@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.aceUtils;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -19,11 +19,17 @@ public class Utils {
     public Telemetry telemetry;
     public GamepadEx gamepadEx1, gamepadEx2;
 
+    public Constantino.BeginPose beginPose;
+
     public void init(HardwareMap hardwareMap, Telemetry telemetry, Gamepad gamepad1, Gamepad gamepad2) {
         this.hardwareMap = hardwareMap;
         this.telemetry = telemetry;
         this.gamepadEx1 = new GamepadEx(gamepad1);
         this.gamepadEx2 = new GamepadEx(gamepad2);
+    }
+
+    public void initBeginPose(Constantino.BeginPose beginPose) {
+        this.beginPose = beginPose;
     }
 
 

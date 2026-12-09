@@ -1,0 +1,31 @@
+package org.firstinspires.ftc.teamcode.aceUtils;
+
+import com.acmerobotics.roadrunner.Pose2d;
+import com.acmerobotics.roadrunner.Vector2d;
+
+public class Constantino {
+
+    public static final String FRONT_LEFT = "FRONT_LEFT";
+    public static final String FRONT_RIGHT = "FRONT_RIGHT";
+    public static final String BACK_RIGHT = "BACK_RIGHT";
+    public static final String BACK_LEFT = "BACK_LEFT";
+    public static final String TURRET_SERVO = "TURRET_SERVO";
+    public static final String FIRST_CONVEYOR_MOTOR = "FIRST_CONVEYOR_MOTOR";
+    public static final String INTAKE_MOTOR = "INTAKE_MOTOR";
+
+    public enum BeginPose {
+        FIRST_POS(12.5, 61, 0),
+        SECOND_POS(0, 0, 0);
+
+        private final Pose2d pose;
+
+        BeginPose(double x, double y, double heading) {
+            pose = new Pose2d(new Vector2d(x, y), Math.toRadians(heading));
+        }
+
+        public Pose2d getPose() {
+            return pose;
+        }
+    }
+
+}
