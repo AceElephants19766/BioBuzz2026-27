@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.autonomous;
+package org.firstinspires.ftc.teamcode.aceOpModes.autonomous;
 
 import com.acmerobotics.roadrunner.Action;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -15,7 +15,6 @@ import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorDeactivate;
 import org.firstinspires.ftc.teamcode.roadRunner.ActionCommand;
 import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
-import org.firstinspires.ftc.teamcode.subsystems.ShooterPID;
 
 @Autonomous
 public class SecondAutonomous extends UpgradedOpMode {

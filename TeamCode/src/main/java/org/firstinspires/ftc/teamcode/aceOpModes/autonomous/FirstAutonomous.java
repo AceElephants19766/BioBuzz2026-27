@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.autonomous;
+package org.firstinspires.ftc.teamcode.aceOpModes.autonomous;
 
 import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Pose2d;
@@ -52,7 +52,7 @@ public class FirstAutonomous extends UpgradedOpMode {
                         new ParallelCommandGroup(
                                 new ShooterGetToRPM(-1500).withTimeout(5000),
 
-                                new SequentialCommandGroup(//why are you running
+                                new SequentialCommandGroup(//why are you running//why you runnin fast
                                         new WaitCommand(3500),
                                         new ConveyorActivate(),
                                         new WaitCommand(1500))
@@ -105,12 +105,6 @@ public class FirstAutonomous extends UpgradedOpMode {
                         ),
                         new ActionCommand(path3, AutoDrivetrain.getInstance())
                 )
-
         );
     }
-
-
 }
-
-
-
