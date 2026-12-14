@@ -5,10 +5,12 @@ import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
+import org.firstinspires.ftc.teamcode.aceUtils.Constantino;
 import org.firstinspires.ftc.teamcode.aceUtils.UpgradedOpMode;
 import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 import org.firstinspires.ftc.teamcode.commands.Drive;
 import org.firstinspires.ftc.teamcode.commands.ShooterGetToRPM;
+import org.firstinspires.ftc.teamcode.commands.TurretAlignToGoal;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorDeactivate;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorReverse;
@@ -17,19 +19,22 @@ import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeDeactivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeReverse;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterPID;
+import org.firstinspires.ftc.teamcode.subsystems.Tort;
 
-@TeleOp
-public class AceTeleOp extends UpgradedOpMode {
+public abstract class AceTeleOp extends UpgradedOpMode {
 
-    private ShooterPID shooterPID;
-
+    public AceTeleOp(Constantino.Alliance alliance) {
+        super(alliance);
+    }
     @Override
     public void kojaInit() {
 
         CommandScheduler.getInstance().setDefaultCommand(Drivetrain.getInstance(), new Drive());
 
+        CommandScheduler.getInstance().setDefaultCommand(Tort.getInstance(), new TurretAlignToGoal());
+
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.X).toggleWhenPressed(
-                new ShooterGetToRPM(-1000)
+                new ShooterGetToRPM(1000)
         );
 
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).toggleWhenPressed(

@@ -23,6 +23,10 @@ import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
 @Autonomous
 public class FirstAutonomous extends UpgradedOpMode {
 
+    public FirstAutonomous() {
+        super(Constantino.Alliance.BLUE);
+    }
+
     @Override
     public void kojaInit() {
         Constantino.BeginPose pose = Constantino.BeginPose.FIRST_POS;

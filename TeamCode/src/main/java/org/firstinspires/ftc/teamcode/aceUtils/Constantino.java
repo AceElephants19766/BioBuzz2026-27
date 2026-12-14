@@ -14,6 +14,16 @@ public class Constantino {
     public static final String INTAKE_MOTOR = "INTAKE_MOTOR";
     public static final String SHOOTER_MOTOR = "SHOOTER_MOTOR";
 
+    public static final Vector2d RED_NEGATIVE_CELL_POS = new Vector2d(-12.5, -16);
+    public static final Vector2d RED_POSITIVE_CELL_POS = new Vector2d(-12.5, 16);
+    public static final Vector2d BLUE_POSITIVE_CELL_POS = new Vector2d(12.5, 16);
+    public static final Vector2d BLUE_NEGATIVE_CELL_POS = new Vector2d(12.5, -16);
+
+    public enum Alliance {
+        BLUE,
+        RED
+    }
+
     public enum BeginPose {
         FIRST_POS(12.5, 61, 0),
         SECOND_POS(12.5, 61, 270);

@@ -21,10 +21,11 @@ public class ShooterPID extends SubsystemBase {
     public static double kP = 0.001;
     public static double kI = 0.0;
     public static double kD = 0.0;
+
     public static double kF = 0.00014;
 
     private final double TICKS_PER_REVOLUTION = 28.0;
-    private final double RATIO = 82.0 / 20.0;
+    private final double RATIO = 20.0 / 20.0;
     private final double SECOND_TO_MINUTE = 60.0;
 
     public static ShooterPID getInstance() {
