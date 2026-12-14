@@ -21,12 +21,9 @@ public class MeepMeepTesting {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(12.5, 61, 0))
-                .waitSeconds(5)
-                .lineToX(58)
-                .strafeToLinearHeading(new Vector2d(32, -50), Math.toRadians(250))
-                .waitSeconds(5)
-                .strafeToLinearHeading(new Vector2d(60, -35), Math.toRadians(270))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-12, -61, Math.toRadians(180)))
+                        .waitSeconds(5)
+                        .strafeToLinearHeading(new Vector2d(-54, -33),Math.toRadians(135))
                 .build());
 
         Image customField = null;

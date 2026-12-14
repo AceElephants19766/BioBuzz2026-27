@@ -8,7 +8,6 @@ import org.firstinspires.ftc.teamcode.subsystems.Tort;
 public class TortGetToAngle extends InstantCommand {
 
     public TortGetToAngle(double angle) {
-        super(() -> Tort.getInstance().setAngle(angle));
-
+        super(() -> Tort.getInstance().setAngle(angle), Tort.getInstance());
     }
 }

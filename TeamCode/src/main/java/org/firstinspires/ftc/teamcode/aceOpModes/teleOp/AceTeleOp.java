@@ -29,7 +29,7 @@ public class AceTeleOp extends UpgradedOpMode {
         CommandScheduler.getInstance().setDefaultCommand(Drivetrain.getInstance(), new Drive());
 
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.X).toggleWhenPressed(
-                new ShooterGetToRPM(-2000)
+                new ShooterGetToRPM(-1000)
         );
 
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).toggleWhenPressed(

@@ -12,6 +12,8 @@ public class Tort extends SubsystemBase {
 
     private final Servo turretServo;
     private final double ANGLE_RANGE = 270;
+    private final double OFFSET = -45;
+    private final double SLOPE = 1./270;
 
     public static Tort getInstance() {
         if (instance == null) instance = new Tort();
@@ -22,16 +24,15 @@ public class Tort extends SubsystemBase {
     public Tort() {
         turretServo = Utils.getInstance().hardwareMap.get(Servo.class, Constantino.TURRET_SERVO);
     }
-    private  void setPosition(double position) {
+    private double angleToServoValue(double angle) {
+        return (SLOPE) * (angle - OFFSET);
+    }
+    private void setPosition(double position) {
         turretServo.setPosition(position);
     }
 
     public void setAngle(double angle) {
-        setPosition(rangeInterp(angle/ANGLE_RANGE));
-    }
-
-    private double rangeInterp(double value) {
-        return 0.5 * value + 0.5;
+        setPosition(angleToServoValue(angle));
     }
 
 }

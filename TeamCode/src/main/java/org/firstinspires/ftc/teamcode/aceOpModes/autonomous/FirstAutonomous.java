@@ -83,7 +83,7 @@ public class FirstAutonomous extends UpgradedOpMode {
 
                         ),
                         new ParallelCommandGroup(
-                                new ActionCommand(path, AutoDrivetrain.getInstance()),
+                                new ActionCommand(pathFlower, AutoDrivetrain.getInstance()),
                                 new IntakeActivate(),
                                 new ConveyorActivate(),
                                 new ShooterGetToRPM(300)).withTimeout(3500),
