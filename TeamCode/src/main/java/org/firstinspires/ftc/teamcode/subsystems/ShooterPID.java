@@ -39,8 +39,7 @@ public class ShooterPID extends SubsystemBase {
     }
 
     public double getRPM() {
-        double a = Math.max(0.0 , Math.min(2000, (shooter.getVelocity() / TICKS_PER_REVOLUTION) * SECOND_TO_MINUTE * RATIO));
-        return a;
+        return (shooter.getVelocity() / TICKS_PER_REVOLUTION) * SECOND_TO_MINUTE * RATIO;
     }
 
     public void setPower(double power) {
