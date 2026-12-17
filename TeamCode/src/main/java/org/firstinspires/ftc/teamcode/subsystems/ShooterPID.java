@@ -39,7 +39,8 @@ public class ShooterPID extends SubsystemBase {
     }
 
     public double getRPM() {
-        return (shooter.getVelocity() / TICKS_PER_REVOLUTION) * SECOND_TO_MINUTE * RATIO;
+        double a = Math.max(0.0 , Math.min(2000, (shooter.getVelocity() / TICKS_PER_REVOLUTION) * SECOND_TO_MINUTE * RATIO));
+        return a;
     }
 
     public void setPower(double power) {
@@ -57,7 +58,6 @@ public class ShooterPID extends SubsystemBase {
 
         FtcDashboard.getInstance().getTelemetry().addData("RPM", getRPM());
         FtcDashboard.getInstance().getTelemetry().addData("target", pidController.getSetPoint());
-        FtcDashboard.getInstance().getTelemetry().addData("version", 8);
         FtcDashboard.getInstance().getTelemetry().update();
     }
 }

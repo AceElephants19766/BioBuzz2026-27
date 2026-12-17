@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.aceUtils;
 
+import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VisuallyIdentifiableHardwareDevice;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
 
 public class Utils {
 
@@ -20,7 +22,7 @@ public class Utils {
     public Telemetry telemetry;
     public GamepadEx gamepadEx1, gamepadEx2;
     public Constantino.Alliance alliance;
-    public Constantino.BeginPose beginPose;
+    public Constantino.BeginPose beginPose = Constantino.BeginPose.FIRST_POS;
 
     public void init(HardwareMap hardwareMap, Telemetry telemetry, Gamepad gamepad1, Gamepad gamepad2, Constantino.Alliance allience) {
         this.hardwareMap = hardwareMap;
@@ -34,6 +36,19 @@ public class Utils {
         this.beginPose = beginPose;
     }
 
+    public Vector2d getTargetCell() {
+        Vector2d cellPose;
+
+        boolean isYPositive = AutoDrivetrain.getInstance().getMecanumDrive().localizer.getPose().position.y > 0;
+
+        if (Utils.getInstance().alliance == Constantino.Alliance.BLUE) {
+            cellPose = isYPositive ? Constantino.BLUE_POSITIVE_CELL_POS : Constantino.BLUE_NEGATIVE_CELL_POS;
+        } else {
+            cellPose = isYPositive ? Constantino.RED_POSITIVE_CELL_POS : Constantino.RED_NEGATIVE_CELL_POS;
+        }
+
+        return cellPose;
+    }
 
 
 }

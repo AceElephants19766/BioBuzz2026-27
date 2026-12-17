@@ -35,7 +35,7 @@ public class FirstAutonomous extends UpgradedOpMode {
         Pose2d beginPose2 = new Pose2d(new Vector2d(58, 61), Math.toRadians(0));
         Pose2d beginPose3 = new Pose2d(new Vector2d(32, -50), Math.toRadians(270));
 
-//        AutoDrivetrain.getInstance().getMecanumDrive().localizer.setPose(beginPose2);
+        AutoDrivetrain.getInstance().getMecanumDrive().localizer.setPose(beginPose2);
 
         Action path = AutoDrivetrain.getInstance().getMecanumDrive().actionBuilder(pose.getPose())
                 .lineToX(58)
@@ -54,7 +54,7 @@ public class FirstAutonomous extends UpgradedOpMode {
                         new InstantCommand(),
 
                         new ParallelCommandGroup(
-                                new ShooterGetToRPM(-1500).withTimeout(5000),
+                                new ShooterGetToRPM(1500).withTimeout(5000),
 
                                 new SequentialCommandGroup(//why are you running//why you runnin fast
                                         new WaitCommand(3500),
@@ -66,7 +66,7 @@ public class FirstAutonomous extends UpgradedOpMode {
                                 new ActionCommand(path, AutoDrivetrain.getInstance()),
                                 new IntakeActivate(),
                                 new ConveyorActivate(),
-                                new ShooterGetToRPM(300)).withTimeout(3500),
+                                new ShooterGetToRPM(-300)).withTimeout(3500),
 
                         new ParallelCommandGroup(
                                 new ConveyorDeactivate(),
@@ -76,7 +76,7 @@ public class FirstAutonomous extends UpgradedOpMode {
                         new ActionCommand(path2, AutoDrivetrain.getInstance()),
 
                         new ParallelCommandGroup(
-                                new ShooterGetToRPM(-1500).withTimeout(5000),
+                                new ShooterGetToRPM(1500).withTimeout(5000),
 
                                 new SequentialCommandGroup(
                                         new WaitCommand(3500),
@@ -87,10 +87,10 @@ public class FirstAutonomous extends UpgradedOpMode {
 
                         ),
                         new ParallelCommandGroup(
-                                new ActionCommand(pathFlower, AutoDrivetrain.getInstance()),
+                                new ActionCommand(path2, AutoDrivetrain.getInstance()),
                                 new IntakeActivate(),
                                 new ConveyorActivate(),
-                                new ShooterGetToRPM(300)).withTimeout(3500),
+                                new ShooterGetToRPM(-300)).withTimeout(3500),
 
                         new ParallelCommandGroup(
                                 new ConveyorDeactivate(),
@@ -98,7 +98,7 @@ public class FirstAutonomous extends UpgradedOpMode {
                         ),
 
                         new ParallelCommandGroup(
-                                new ShooterGetToRPM(-1500).withTimeout(5000),
+                                new ShooterGetToRPM(1500).withTimeout(5000),
 
                                 new SequentialCommandGroup(
                                         new WaitCommand(3500),

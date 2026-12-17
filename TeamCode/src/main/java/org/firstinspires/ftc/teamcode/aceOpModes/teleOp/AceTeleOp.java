@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorReverse;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeActivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeDeactivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeReverse;
+import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterPID;
 import org.firstinspires.ftc.teamcode.subsystems.Tort;
@@ -26,13 +27,15 @@ public abstract class AceTeleOp extends UpgradedOpMode {
     public AceTeleOp(Constantino.Alliance alliance) {
         super(alliance);
     }
+
     @Override
     public void kojaInit() {
+        AutoDrivetrain.getInstance().getMecanumDrive().localizer.setPose(Utils.getInstance().beginPose.getPose());
 
-        CommandScheduler.getInstance().setDefaultCommand(Drivetrain.getInstance(), new Drive());
+        CommandScheduler.getInstance().setDefaultCommand(AutoDrivetrain.getInstance(), new Drive());
 
         CommandScheduler.getInstance().setDefaultCommand(Tort.getInstance(), new TurretAlignToGoal());
-
+//usually set at 1000
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.X).toggleWhenPressed(
                 new ShooterGetToRPM(1000)
         );
@@ -55,7 +58,7 @@ public abstract class AceTeleOp extends UpgradedOpMode {
 
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.START).whenPressed(
                 new InstantCommand(
-                        () -> Drivetrain.getInstance().resetIMU()
+                        () -> AutoDrivetrain.getInstance().resetIMU()
                 )
         );
     }
