@@ -23,13 +23,15 @@ public class Utils {
     public GamepadEx gamepadEx1, gamepadEx2;
     public Constantino.Alliance alliance;
     public Constantino.BeginPose beginPose = Constantino.BeginPose.FIRST_POS;
+    public double zeroAngle;
 
-    public void init(HardwareMap hardwareMap, Telemetry telemetry, Gamepad gamepad1, Gamepad gamepad2, Constantino.Alliance allience) {
+    public void init(HardwareMap hardwareMap, Telemetry telemetry, Gamepad gamepad1, Gamepad gamepad2, Constantino.Alliance alliance) {
         this.hardwareMap = hardwareMap;
         this.telemetry = telemetry;
         this.gamepadEx1 = new GamepadEx(gamepad1);
         this.gamepadEx2 = new GamepadEx(gamepad2);
-        this.alliance = allience;
+        this.alliance = alliance;
+        zeroAngle = alliance == Constantino.Alliance.BLUE ? Constantino.BLUE_ZERO_ANGLE : Constantino.RED_ZERO_ANGLE;
     }
 
     public void initBeginPose(Constantino.BeginPose beginPose) {

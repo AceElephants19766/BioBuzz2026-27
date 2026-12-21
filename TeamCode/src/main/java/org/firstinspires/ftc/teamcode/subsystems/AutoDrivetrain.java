@@ -3,20 +3,21 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Pose2d;
-import com.acmerobotics.roadrunner.PoseVelocity2d;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
+import org.firstinspires.ftc.teamcode.aceUtils.Constantino;
 import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 import org.firstinspires.ftc.teamcode.roadRunner.Drawing;
 import org.firstinspires.ftc.teamcode.roadRunner.MecanumDrive;
+import org.slf4j.helpers.Util;
 
 public class AutoDrivetrain extends SubsystemBase {
     private static AutoDrivetrain instance;
     private final MecanumDrive mecanumDrive;
 
-    private double offset = 180;
+    private double offset;
 
     public static AutoDrivetrain getInstance() {
         if (instance == null) instance = new AutoDrivetrain();
@@ -25,6 +26,7 @@ public class AutoDrivetrain extends SubsystemBase {
 
     public AutoDrivetrain() {
         mecanumDrive = new MecanumDrive(Utils.getInstance().hardwareMap, Utils.getInstance().beginPose.getPose());
+        offset = Utils.getInstance().beginPose.getPose().heading.toDouble() - Utils.getInstance().zeroAngle;
         register();
     }
 
@@ -67,14 +69,18 @@ public class AutoDrivetrain extends SubsystemBase {
         double y = -gamepad1.left_stick_y;
         double zSpin = gamepad1.right_stick_x;
 
-        com.seattlesolvers.solverslib.geometry.Vector2d joystickVec = new com.seattlesolvers.solverslib.geometry.Vector2d(x, y);
-        com.seattlesolvers.solverslib.geometry.Vector2d fieldOrientedVec = joystickVec.rotateBy(Math.toDegrees(mecanumDrive.localizer.getPose().heading.toDouble()) - offset);
+        double headingInRadians = /*todo: not sure if this should be negative - */(mecanumDrive.localizer.getPose().heading.toDouble() - offset);
 
-        FtcDashboard.getInstance().getTelemetry().addData("fieldOrientedAngle", Math.toDegrees(fieldOrientedVec.angle()));
+        Vector2d fieldOrientedVec = new Vector2d(
+                Math.cos(headingInRadians) * x - Math.sin(headingInRadians) * y,
+                Math.sin(headingInRadians) * x + Math.cos(headingInRadians) * y
+        );
+
+        FtcDashboard.getInstance().getTelemetry().addData("fieldOrientedAngle", Math.toDegrees(fieldOrientedVec.angleCast().toDouble()));
 
         arcadeDrive(
-                fieldOrientedVec.getX(),
-                fieldOrientedVec.getY(),
+                fieldOrientedVec.x,
+                fieldOrientedVec.y,
                 zSpin
         );
 

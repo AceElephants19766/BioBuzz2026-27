@@ -20,13 +20,16 @@ public class Constantino {
     public static final Vector2d BLUE_POSITIVE_CELL_POS = new Vector2d(12.5, 16);
     public static final Vector2d BLUE_NEGATIVE_CELL_POS = new Vector2d(12.5, -16);
 
+    public static final double BLUE_ZERO_ANGLE = Math.toRadians(0); //todo: check what is considered zero in roadrunner
+    public static final double RED_ZERO_ANGLE = Math.toRadians(180);
+
     public enum Alliance {
         BLUE,
         RED
     }
 
     public enum BeginPose {
-        FIRST_POS(12.5, 61, 0),
+        FIRST_POS(12.5, 61, 0), //todo: why is this not 180?
         SECOND_POS(12.5, 61, 270);
 
         private final Pose2d pose;
