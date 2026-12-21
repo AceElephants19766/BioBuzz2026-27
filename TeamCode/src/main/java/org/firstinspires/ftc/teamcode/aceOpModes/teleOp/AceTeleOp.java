@@ -18,8 +18,6 @@ import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeActivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeDeactivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeReverse;
 import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
-import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
-import org.firstinspires.ftc.teamcode.subsystems.ShooterPID;
 import org.firstinspires.ftc.teamcode.subsystems.Tort;
 
 public abstract class AceTeleOp extends UpgradedOpMode {

@@ -24,7 +24,7 @@ public class AutoDrivetrain extends SubsystemBase {
 
     public AutoDrivetrain() {
         mecanumDrive = new MecanumDrive(Utils.getInstance().hardwareMap, Utils.getInstance().beginPose.getPose());
-        offset = Utils.getInstance().beginPose.getPose().heading.toDouble() - Utils.getInstance().zeroAngle;
+        offset = -Utils.getInstance().zeroAngle;
         register();
     }
 
@@ -48,7 +48,7 @@ public class AutoDrivetrain extends SubsystemBase {
     }
 
     public void resetIMU() {
-        offset += mecanumDrive.localizer.getPose().heading.toDouble();
+        offset = -mecanumDrive.localizer.getPose().heading.toDouble();
     }
 
     public void arcadeDrive(double x, double y, double zSpin) {
