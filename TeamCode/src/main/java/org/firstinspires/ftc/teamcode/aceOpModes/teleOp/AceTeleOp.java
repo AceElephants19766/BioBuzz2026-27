@@ -35,7 +35,7 @@ public abstract class AceTeleOp extends UpgradedOpMode {
         CommandScheduler.getInstance().setDefaultCommand(Tort.getInstance(), new TurretAlignToGoal());
 //usually set at 1000
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.X).toggleWhenPressed(
-                new ShooterGetToRPM(1000)
+                new ShooterGetToRPM(3000)
         );
 
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).toggleWhenPressed(
