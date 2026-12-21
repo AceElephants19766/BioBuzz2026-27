@@ -7,11 +7,9 @@ import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
-import org.firstinspires.ftc.teamcode.aceUtils.Constantino;
 import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 import org.firstinspires.ftc.teamcode.roadRunner.Drawing;
 import org.firstinspires.ftc.teamcode.roadRunner.MecanumDrive;
-import org.slf4j.helpers.Util;
 
 public class AutoDrivetrain extends SubsystemBase {
     private static AutoDrivetrain instance;
@@ -57,10 +55,10 @@ public class AutoDrivetrain extends SubsystemBase {
 
         double denominator = Math.max(Math.abs(x) + Math.abs(y) + Math.abs(zSpin), 1);
 
-        mecanumDrive.leftFront.setPower((y - x + zSpin) / denominator);
-        mecanumDrive.rightFront.setPower((y + x - zSpin) / denominator);
-        mecanumDrive.rightBack.setPower((y - x - zSpin) / denominator);
-        mecanumDrive.leftBack.setPower((y + x + zSpin) / denominator);
+        mecanumDrive.leftFront.setPower((-y - x + zSpin) / denominator);
+        mecanumDrive.rightFront.setPower((-y + x - zSpin) / denominator);
+        mecanumDrive.rightBack.setPower((-y - x - zSpin) / denominator);
+        mecanumDrive.leftBack.setPower((-y + x + zSpin) / denominator);
 
     }
 
@@ -69,11 +67,11 @@ public class AutoDrivetrain extends SubsystemBase {
         double y = -gamepad1.left_stick_y;
         double zSpin = gamepad1.right_stick_x;
 
-        double headingInRadians = /*todo: not sure if this should be negative - */(mecanumDrive.localizer.getPose().heading.toDouble() - offset);
+        double rotateAngle = -(mecanumDrive.localizer.getPose().heading.toDouble() - offset);
 
         Vector2d fieldOrientedVec = new Vector2d(
-                Math.cos(headingInRadians) * x - Math.sin(headingInRadians) * y,
-                Math.sin(headingInRadians) * x + Math.cos(headingInRadians) * y
+                Math.cos(rotateAngle) * x - Math.sin(rotateAngle) * y,
+                Math.sin(rotateAngle) * x + Math.cos(rotateAngle) * y
         );
 
         FtcDashboard.getInstance().getTelemetry().addData("fieldOrientedAngle", Math.toDegrees(fieldOrientedVec.angleCast().toDouble()));

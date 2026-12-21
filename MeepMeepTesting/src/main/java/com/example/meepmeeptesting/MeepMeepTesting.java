@@ -28,7 +28,7 @@ public class MeepMeepTesting {
 
         Image customField = null;
         try {
-            customField = ImageIO.read(new File("C:/Users/Owner/Desktop/biobuzz field for RR.jpg"));
+            customField = ImageIO.read(new File("\"C:\\Users\\nevod\\Documents\\biobuzz-field.png\""));
         }
         catch (IOException e) {
             e.printStackTrace();
