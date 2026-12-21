@@ -64,7 +64,7 @@ public class AutoDrivetrain extends SubsystemBase {
 
     public void fieldOrientedDrive(Gamepad gamepad1) {
         double x = -gamepad1.left_stick_x;
-        double y = -gamepad1.left_stick_y;
+        double y = gamepad1.left_stick_y;
         double zSpin = gamepad1.right_stick_x;
 
         double rotateAngle = -(mecanumDrive.localizer.getPose().heading.toDouble() - offset);

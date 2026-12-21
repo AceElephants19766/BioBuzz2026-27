@@ -20,7 +20,7 @@ public class Constantino {
     public static final Vector2d BLUE_POSITIVE_CELL_POS = new Vector2d(12.5, 16);
     public static final Vector2d BLUE_NEGATIVE_CELL_POS = new Vector2d(12.5, -16);
 
-    public static final double BLUE_ZERO_ANGLE = Math.toRadians(180); //todo: make sure with rr
+    public static final double BLUE_ZERO_ANGLE = Math.toRadians(180);
     public static final double RED_ZERO_ANGLE = Math.toRadians(0);
 
     public enum Alliance {
