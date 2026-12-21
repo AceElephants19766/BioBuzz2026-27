@@ -24,7 +24,7 @@ public class AutoDrivetrain extends SubsystemBase {
 
     public AutoDrivetrain() {
         mecanumDrive = new MecanumDrive(Utils.getInstance().hardwareMap, Utils.getInstance().beginPose.getPose());
-        offset = -Utils.getInstance().zeroAngle;
+        offset = Utils.getInstance().zeroAngle;
         register();
     }
 

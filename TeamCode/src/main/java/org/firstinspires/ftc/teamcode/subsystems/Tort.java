@@ -1,18 +1,24 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 import org.firstinspires.ftc.teamcode.aceUtils.Constantino;
 import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 
+@Config
 public class Tort extends SubsystemBase {
 
     private static Tort instance;
 
     private final Servo turretServo;
-    private final double OFFSET = -225;
-    private final double SLOPE = 1./270;
+    private final double RATIO = 33./80.;
+    private final double SERVO_MAX = 1620;
+    private final double TURRET_MAX = 270;
+    private final double OFFSET = 75.;
+
+    public static double TUNING_ANGLE = 0;
 
     public static Tort getInstance() {
         if (instance == null) instance = new Tort();
@@ -24,7 +30,8 @@ public class Tort extends SubsystemBase {
     }
 
     private double angleToServoValue(double angle) {
-        return (SLOPE) * (angle - OFFSET);
+        double clamp = Math.max(Math.min(angle, 0), -270);
+        return 1 - (clamp / (-SERVO_MAX * RATIO));
     }
 
     private void setPosition(double position) {

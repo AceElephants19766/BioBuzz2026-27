@@ -26,9 +26,9 @@ public class TurretAlignToGoal extends RunCommand {
                     absAngle - AutoDrivetrain.getInstance().getMecanumDrive().localizer.getPose().heading.toDouble()
             );
 
-            turretAngle = (turretAngle >= 135) ? turretAngle - 360 : turretAngle;
+            turretAngle = (turretAngle >= 90) ? turretAngle - 360 : turretAngle;
 
-            turretAngle = (turretAngle <= -225) ? turretAngle + 360 : turretAngle;
+//            turretAngle = (turretAngle <= -225) ? turretAngle + 360 : turretAngle;
 
             FtcDashboard.getInstance().getTelemetry().addData(
                     "turretAlignToAngle", turretAngle

@@ -2,7 +2,9 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDController;
@@ -18,11 +20,11 @@ public class ShooterPID extends SubsystemBase {
     private final DcMotorEx shooter;
     public final PIDController pidController;
 
-    public static double kP = 0.001;
+    public static double kP = 0.014;
     public static double kI = 0.0;
     public static double kD = 0.0;
 
-    public static double kF = 0.00014;
+    public static double kF = 0;
 
     private final double TICKS_PER_REVOLUTION = 28.0;
     private final double RATIO = 20.0 / 20.0;
@@ -35,11 +37,13 @@ public class ShooterPID extends SubsystemBase {
 
     public ShooterPID() {
         shooter = Utils.getInstance().hardwareMap.get(DcMotorEx.class, Constantino.SHOOTER_MOTOR);
+        shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         pidController = new PIDController(kP, kI, kD);
+//        shooter.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public double getRPM() {
-        return (shooter.getVelocity() / TICKS_PER_REVOLUTION) * SECOND_TO_MINUTE * RATIO;
+        return -(shooter.getVelocity() / TICKS_PER_REVOLUTION) * SECOND_TO_MINUTE * RATIO;
     }
 
     public void setPower(double power) {
