@@ -15,6 +15,8 @@ public class Constantino {
     public static final String SHOOTER_MOTOR = "SHOOTER_MOTOR";
     public static final String HOOD_SERVO = "HOOD_SERVO";
     public static final String STOPPER_SERVO = "STOPPER_SERVO";
+    public static final String LEFT_RAMP_SERVO = "LEFT_RAMP_SERVO";
+    public static final String RIGHT_RAMP_SERVO = "RIGHT_RAMP_SERVO";
 
     public static final Vector2d RED_NEGATIVE_CELL_POS = new Vector2d(-12.5, -16);
     public static final Vector2d RED_POSITIVE_CELL_POS = new Vector2d(-12.5, 16);

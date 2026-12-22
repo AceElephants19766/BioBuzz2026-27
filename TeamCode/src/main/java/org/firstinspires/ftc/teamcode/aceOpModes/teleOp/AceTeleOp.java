@@ -14,6 +14,8 @@ import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 import org.firstinspires.ftc.teamcode.commands.Drive;
 import org.firstinspires.ftc.teamcode.commands.GetHoodToAngleInterp;
 import org.firstinspires.ftc.teamcode.commands.HoodSetPosition;
+import org.firstinspires.ftc.teamcode.commands.RampDown;
+import org.firstinspires.ftc.teamcode.commands.RampUp;
 import org.firstinspires.ftc.teamcode.commands.ShooterGetToRPM;
 import org.firstinspires.ftc.teamcode.commands.TurretAlignToGoal;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate;
@@ -40,7 +42,7 @@ public abstract class AceTeleOp extends UpgradedOpMode {
     public void kojaInit() {
         CommandScheduler.getInstance().setDefaultCommand(AutoDrivetrain.getInstance(), new Drive());
 
-//        CommandScheduler.getInstance().setDefaultCommand(Hood.getInstance(), new GetHoodToAngleInterp());
+        CommandScheduler.getInstance().setDefaultCommand(Hood.getInstance(), new GetHoodToAngleInterp());
 
         CommandScheduler.getInstance().setDefaultCommand(Tort.getInstance(), new TurretAlignToGoal());
 //usually set at 1000
@@ -52,6 +54,11 @@ public abstract class AceTeleOp extends UpgradedOpMode {
                         ).andThen(new StopperDontStop())
                 ),
                 new StopperStop()
+        );
+
+        Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.Y).toggleWhenPressed(
+                new RampUp(),
+                new RampDown()
         );
 
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).toggleWhenPressed(
@@ -79,5 +86,7 @@ public abstract class AceTeleOp extends UpgradedOpMode {
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.A).whenPressed(
                 new HoodSetPosition(() -> Hood.TUNING_POS)
         );
+
+
     }
 }
