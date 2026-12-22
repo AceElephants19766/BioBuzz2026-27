@@ -27,7 +27,7 @@ public class ShooterPID extends SubsystemBase {
     public static double kF = 0;
 
     private final double TICKS_PER_REVOLUTION = 28.0;
-    private final double RATIO = 20.0 / 20.0;
+    private final double RATIO = 24.0 / 20.0;
     private final double SECOND_TO_MINUTE = 60.0;
 
     public static ShooterPID getInstance() {
@@ -40,6 +40,7 @@ public class ShooterPID extends SubsystemBase {
         shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         pidController = new PIDController(kP, kI, kD);
 //        shooter.setDirection(DcMotorSimple.Direction.REVERSE);
+        register();
     }
 
     public double getRPM() {

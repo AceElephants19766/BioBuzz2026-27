@@ -24,6 +24,7 @@ public class AutoDrivetrain extends SubsystemBase {
 
     public AutoDrivetrain() {
         mecanumDrive = new MecanumDrive(Utils.getInstance().hardwareMap, Utils.getInstance().beginPose.getPose());
+        mecanumDrive.localizer.setPose(Utils.getInstance().beginPose.getPose());
         offset = Utils.getInstance().zeroAngle;
         register();
     }
@@ -82,26 +83,26 @@ public class AutoDrivetrain extends SubsystemBase {
                 zSpin
         );
 
+
+    }
+
+    @Override
+    public void periodic() {
+
         mecanumDrive.updatePoseEstimate();
 
         Pose2d pose = mecanumDrive.localizer.getPose();
         FtcDashboard.getInstance().getTelemetry().addData("x", pose.position.x);
         FtcDashboard.getInstance().getTelemetry().addData("y", pose.position.y);
         FtcDashboard.getInstance().getTelemetry().addData("heading (deg)", Math.toDegrees(pose.heading.toDouble()));
+        FtcDashboard.getInstance().getTelemetry().addData("radius", getRadius());
+        FtcDashboard.getInstance().getTelemetry().addData("targetCell", Utils.getInstance().getTargetCell());
         FtcDashboard.getInstance().getTelemetry().update();
 
         TelemetryPacket packet = new TelemetryPacket();
         packet.fieldOverlay().setStroke("#3F51B5");
         Drawing.drawRobot(packet.fieldOverlay(), pose);
         FtcDashboard.getInstance().sendTelemetryPacket(packet);
-    }
-
-    @Override
-    public void periodic() {
-
-        FtcDashboard.getInstance().getTelemetry().addData("radius", getRadius());
-        FtcDashboard.getInstance().getTelemetry().addData("targetCell", Utils.getInstance().getTargetCell());
-        FtcDashboard.getInstance().getTelemetry().update();
 
     }
 }

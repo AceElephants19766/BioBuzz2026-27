@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.commands;
 
 import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.command.RunCommand;
@@ -17,13 +18,17 @@ public class TurretAlignToGoal extends RunCommand {
 
             Vector2d cellPose = Utils.getInstance().getTargetCell();
 
+            Pose2d pose = AutoDrivetrain.getInstance().getMecanumDrive().localizer.getPose();
+
+            double updatedCellX = cellPose.x + (cellPose.x - pose.position.x) / Tort.DIVIDER;
+
             double absAngle = Math.atan2(
-                    cellPose.y - AutoDrivetrain.getInstance().getMecanumDrive().localizer.getPose().position.y,
-                    cellPose.x - AutoDrivetrain.getInstance().getMecanumDrive().localizer.getPose().position.x
+                    cellPose.y - pose.position.y,
+                    updatedCellX - pose.position.x
             );
 
             double turretAngle = Math.toDegrees(
-                    absAngle - AutoDrivetrain.getInstance().getMecanumDrive().localizer.getPose().heading.toDouble()
+                    absAngle - pose.heading.toDouble()
             );
 
             turretAngle = (turretAngle >= 90) ? turretAngle - 360 : turretAngle;
@@ -32,6 +37,9 @@ public class TurretAlignToGoal extends RunCommand {
 
             FtcDashboard.getInstance().getTelemetry().addData(
                     "turretAlignToAngle", turretAngle
+            );
+            FtcDashboard.getInstance().getTelemetry().addData(
+                    "updatedCellX", updatedCellX
             );
             FtcDashboard.getInstance().getTelemetry().update();
 

@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorDeactivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeActivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeDeactivate;
+import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.Tort;
 
@@ -25,6 +26,8 @@ public class HoodTuning extends UpgradedOpMode {
 
     @Override
     public void kojaInit() {
+        AutoDrivetrain.getInstance();
+
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.X).whenPressed(
                 new HoodSetPosition(() -> Hood.TUNING_POS)
         );

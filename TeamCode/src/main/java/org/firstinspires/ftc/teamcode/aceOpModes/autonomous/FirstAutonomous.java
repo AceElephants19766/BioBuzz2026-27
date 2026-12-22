@@ -35,8 +35,6 @@ public class FirstAutonomous extends UpgradedOpMode {
         Pose2d beginPose2 = new Pose2d(new Vector2d(58, 61), Math.toRadians(0));
         Pose2d beginPose3 = new Pose2d(new Vector2d(32, -50), Math.toRadians(270));
 
-        AutoDrivetrain.getInstance().getMecanumDrive().localizer.setPose(beginPose2);
-
         Action path = AutoDrivetrain.getInstance().getMecanumDrive().actionBuilder(pose.getPose())
                 .lineToX(58)
                 .build();
