@@ -9,6 +9,8 @@ import com.seattlesolvers.solverslib.util.MathUtils;
 import org.firstinspires.ftc.teamcode.aceUtils.Constantino;
 import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 
+import java.util.concurrent.ExecutionException;
+
 @Config
 public class Hood extends SubsystemBase {
     private static Hood instance;
@@ -42,6 +44,12 @@ public class Hood extends SubsystemBase {
     public void setPosition(double position) {
         position = MathUtils.clamp(position, MIN_POS, MAX_POS);
         hood.setPosition(position);
+    }
+
+    public void getToValueInterp() {
+        try {
+            setPosition(Hood.getInstance().hoodTable.get(AutoDrivetrain.getInstance().getRadius()));
+        } catch (Exception ignored) {}
     }
 
 }

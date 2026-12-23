@@ -6,7 +6,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.aceUtils.Constantino;
 import org.firstinspires.ftc.teamcode.aceUtils.UpgradedOpMode;
 import org.firstinspires.ftc.teamcode.aceUtils.Utils;
-import org.firstinspires.ftc.teamcode.commands.HoodSetPosition;
+import org.firstinspires.ftc.teamcode.commands.hoodCommands.HoodSetPosition;
 import org.firstinspires.ftc.teamcode.commands.ShooterGetToRPM;
 import org.firstinspires.ftc.teamcode.commands.tortCommands.TortGetToAngle;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate;

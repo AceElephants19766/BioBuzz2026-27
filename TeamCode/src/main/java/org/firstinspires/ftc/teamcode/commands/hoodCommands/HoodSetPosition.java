@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.commands;
+package org.firstinspires.ftc.teamcode.commands.hoodCommands;
 
 import com.seattlesolvers.solverslib.command.InstantCommand;
 

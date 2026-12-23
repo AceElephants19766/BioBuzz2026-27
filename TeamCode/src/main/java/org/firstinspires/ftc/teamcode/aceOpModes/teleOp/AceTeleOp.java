@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.aceOpModes.teleOp;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
-import com.seattlesolvers.solverslib.command.PerpetualCommand;
 import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
@@ -11,10 +10,10 @@ import org.firstinspires.ftc.teamcode.aceUtils.Constantino;
 import org.firstinspires.ftc.teamcode.aceUtils.UpgradedOpMode;
 import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 import org.firstinspires.ftc.teamcode.commands.Drive;
-import org.firstinspires.ftc.teamcode.commands.HoodSetPosition;
+import org.firstinspires.ftc.teamcode.commands.hoodCommands.GetHoodToAngleInterpDefault;
+import org.firstinspires.ftc.teamcode.commands.hoodCommands.HoodSetPosition;
 import org.firstinspires.ftc.teamcode.commands.RampDown;
 import org.firstinspires.ftc.teamcode.commands.RampUp;
-import org.firstinspires.ftc.teamcode.commands.tortCommands.TurretAlignToGoal;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorDeactivate;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorReverse;
@@ -46,7 +45,7 @@ public abstract class AceTeleOp extends UpgradedOpMode {
 
         CommandScheduler.getInstance().setDefaultCommand(AutoDrivetrain.getInstance(), new Drive());
 
-//        CommandScheduler.getInstance().setDefaultCommand(Hood.getInstance(), new GetHoodToAngleInterp());
+//        CommandScheduler.getInstance().setDefaultCommand(Hood.getInstance(), new GetHoodToAngleInterpDefault());
 
         CommandScheduler.getInstance().setDefaultCommand(Tort.getInstance(), new TurretAlignToGoalDefault());
 
