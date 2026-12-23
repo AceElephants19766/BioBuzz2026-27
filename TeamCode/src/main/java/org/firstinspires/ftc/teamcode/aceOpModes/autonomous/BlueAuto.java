@@ -13,6 +13,7 @@ import com.seattlesolvers.solverslib.command.WaitCommand;
 import org.firstinspires.ftc.teamcode.aceUtils.Constantino;
 import org.firstinspires.ftc.teamcode.aceUtils.UpgradedOpMode;
 import org.firstinspires.ftc.teamcode.aceUtils.Utils;
+import org.firstinspires.ftc.teamcode.commands.GetHoodToAngleInterp;
 import org.firstinspires.ftc.teamcode.commands.RampDown;
 import org.firstinspires.ftc.teamcode.commands.RampUp;
 import org.firstinspires.ftc.teamcode.commands.ShooterGetToRPM;
@@ -22,6 +23,7 @@ import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeActivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeDeactivate;
 import org.firstinspires.ftc.teamcode.commands.shooterCommands.ShootCommand;
 import org.firstinspires.ftc.teamcode.commands.stopperCommands.StopperStop;
+import org.firstinspires.ftc.teamcode.commands.tortCommands.TurretAlignToGoal;
 import org.firstinspires.ftc.teamcode.roadRunner.ActionCommand;
 import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
 
@@ -63,10 +65,12 @@ public class BlueAuto extends UpgradedOpMode {
                         new InstantCommand(),
 
                         new ParallelCommandGroup(
-                                new ShootCommand().withTimeout(3000),
+                                new ShootCommand().withTimeout(4000),
+                                new TurretAlignToGoal(),
+
 
                                 new SequentialCommandGroup(//why are you running//why you runnin fast
-                                        new WaitCommand(1500),
+                                        new WaitCommand(2500),
                                         new ConveyorActivate(),
                                         new WaitCommand(1500))
                         ),
@@ -88,6 +92,7 @@ public class BlueAuto extends UpgradedOpMode {
 
                         new ParallelCommandGroup(
                                 new ShootCommand().withTimeout(5000),
+                                new TurretAlignToGoal(),
 
                                 new SequentialCommandGroup(
                                         new WaitCommand(2500),
@@ -113,6 +118,7 @@ public class BlueAuto extends UpgradedOpMode {
 
                         new ParallelCommandGroup(
                                 new ShootCommand().withTimeout(5000),
+                                new TurretAlignToGoal(),
 
                                 new SequentialCommandGroup(
                                         new WaitCommand(3500),
@@ -120,7 +126,8 @@ public class BlueAuto extends UpgradedOpMode {
                                         new WaitCommand(1500),
                                         new ConveyorDeactivate()
                                 )
-                        )
+                        ),
+                        new ActionCommand(path4.build())
                 )
         );
     }
