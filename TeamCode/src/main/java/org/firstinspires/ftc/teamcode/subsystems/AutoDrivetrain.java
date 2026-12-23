@@ -15,6 +15,8 @@ public class AutoDrivetrain extends SubsystemBase {
     private static AutoDrivetrain instance;
     private final MecanumDrive mecanumDrive;
 
+    private static int check = 0;
+
     private double offset;
 
     public static AutoDrivetrain getInstance() {
@@ -22,9 +24,13 @@ public class AutoDrivetrain extends SubsystemBase {
         return instance;
     }
 
+    public static void removeInstance() {
+        instance = null;
+    }
+
     public AutoDrivetrain() {
         mecanumDrive = new MecanumDrive(Utils.getInstance().hardwareMap, Utils.getInstance().beginPose.getPose());
-        mecanumDrive.localizer.setPose(Utils.getInstance().beginPose.getPose());
+        check++;
         offset = Utils.getInstance().zeroAngle;
         register();
     }
@@ -54,12 +60,22 @@ public class AutoDrivetrain extends SubsystemBase {
 
     public void arcadeDrive(double x, double y, double zSpin) {
 
+        FtcDashboard.getInstance().getTelemetry().addData("xD", x);
+        FtcDashboard.getInstance().getTelemetry().addData("yD", y);
+        FtcDashboard.getInstance().getTelemetry().addData("zD", zSpin);
+
         double denominator = Math.max(Math.abs(x) + Math.abs(y) + Math.abs(zSpin), 1);
 
         mecanumDrive.leftFront.setPower((-y - x + zSpin) / denominator);
         mecanumDrive.rightFront.setPower((-y + x - zSpin) / denominator);
         mecanumDrive.rightBack.setPower((-y - x - zSpin) / denominator);
         mecanumDrive.leftBack.setPower((-y + x + zSpin) / denominator);
+
+        FtcDashboard.getInstance().getTelemetry().addData("leftFront", (-y - x + zSpin) / denominator);
+        FtcDashboard.getInstance().getTelemetry().addData("rightFront",(-y + x - zSpin) / denominator);
+        FtcDashboard.getInstance().getTelemetry().addData("rightBack", (-y - x - zSpin) / denominator);
+        FtcDashboard.getInstance().getTelemetry().addData("leftBack", (-y + x + zSpin) / denominator);
+
 
     }
 
@@ -92,6 +108,7 @@ public class AutoDrivetrain extends SubsystemBase {
         mecanumDrive.updatePoseEstimate();
 
         Pose2d pose = mecanumDrive.localizer.getPose();
+        FtcDashboard.getInstance().getTelemetry().addData("constructor ran", check);
         FtcDashboard.getInstance().getTelemetry().addData("x", pose.position.x);
         FtcDashboard.getInstance().getTelemetry().addData("y", pose.position.y);
         FtcDashboard.getInstance().getTelemetry().addData("heading (deg)", Math.toDegrees(pose.heading.toDouble()));

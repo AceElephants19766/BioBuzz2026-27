@@ -21,15 +21,17 @@ public class Utils {
     public Telemetry telemetry;
     public GamepadEx gamepadEx1, gamepadEx2;
     public Constantino.Alliance alliance;
+    public boolean isAutonomous;
     public Constantino.BeginPose beginPose = Constantino.BeginPose.BLUE_ACTIVE_CLOSE_TO_GARDEN;
     public double zeroAngle;
 
-    public void init(HardwareMap hardwareMap, Telemetry telemetry, Gamepad gamepad1, Gamepad gamepad2, Constantino.Alliance alliance) {
+    public void init(HardwareMap hardwareMap, Telemetry telemetry, Gamepad gamepad1, Gamepad gamepad2, Constantino.Alliance alliance, boolean isAutonomous) {
         this.hardwareMap = hardwareMap;
         this.telemetry = telemetry;
         this.gamepadEx1 = new GamepadEx(gamepad1);
         this.gamepadEx2 = new GamepadEx(gamepad2);
         this.alliance = alliance;
+        this.isAutonomous = isAutonomous;
         zeroAngle = alliance == Constantino.Alliance.BLUE ? Constantino.BLUE_ZERO_ANGLE : Constantino.RED_ZERO_ANGLE;
     }
 

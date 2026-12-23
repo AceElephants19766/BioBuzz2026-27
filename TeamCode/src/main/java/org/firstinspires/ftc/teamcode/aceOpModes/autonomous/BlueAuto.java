@@ -30,13 +30,14 @@ import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
 public class BlueAuto extends UpgradedOpMode {
 
     public BlueAuto() {
-        super(Constantino.Alliance.BLUE);
+        super(Constantino.Alliance.BLUE, true);
     }
 
     @Override
     public void kojaInit() {
         Constantino.BeginPose pose = Constantino.BeginPose.BLUE_ACTIVE_CLOSE_TO_GARDEN;
         Utils.getInstance().initBeginPose(pose);
+        AutoDrivetrain.getInstance().getMecanumDrive().localizer.setPose(pose.getPose());
 
 //        Pose2d beginPose2 = new Pose2d(new Vector2d(58, 61), Math.toRadians(0));
 //        Pose2d beginPose3 = new Pose2d(new Vector2d(32, -50), Math.toRadians(270));
@@ -132,5 +133,10 @@ public class BlueAuto extends UpgradedOpMode {
                         new ActionCommand(path4.build())
                 )
         );
+    }
+
+    @Override
+    public void reset() {
+        AutoDrivetrain.removeInstance();
     }
 }

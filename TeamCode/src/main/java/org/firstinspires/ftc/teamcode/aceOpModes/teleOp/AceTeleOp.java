@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.aceOpModes.teleOp;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
+import com.seattlesolvers.solverslib.command.RunCommand;
 import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
@@ -33,7 +34,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Tort;
 public abstract class AceTeleOp extends UpgradedOpMode {
 
     public AceTeleOp(Constantino.Alliance alliance) {
-        super(alliance);
+        super(alliance, false);
     }
 
     @Override
@@ -44,8 +45,15 @@ public abstract class AceTeleOp extends UpgradedOpMode {
         FlowerRamp.getInstance();
 
         CommandScheduler.getInstance().setDefaultCommand(AutoDrivetrain.getInstance(), new Drive());
+        Utils.getInstance().gamepadEx2.getGamepadButton(GamepadKeys.Button.A).toggleWhenPressed(
+                new RunCommand(
+                        () -> AutoDrivetrain.getInstance().arcadeDrive(
+                                0, 0, Utils.getInstance().gamepadEx2.getRightX()
+                        ), AutoDrivetrain.getInstance()
+                )
+        );
 
-//        CommandScheduler.getInstance().setDefaultCommand(Hood.getInstance(), new GetHoodToAngleInterpDefault());
+        CommandScheduler.getInstance().setDefaultCommand(Hood.getInstance(), new GetHoodToAngleInterpDefault());
 
         CommandScheduler.getInstance().setDefaultCommand(Tort.getInstance(), new TurretAlignToGoalDefault());
 
@@ -111,7 +119,5 @@ public abstract class AceTeleOp extends UpgradedOpMode {
         ShooterPID.pidfController.setPIDF(ShooterPID.kP, ShooterPID.kI, ShooterPID.kD, ShooterPID.kF);
         FtcDashboard.getInstance().getTelemetry().addData("RPM", ShooterPID.getInstance().getRPM());
         FtcDashboard.getInstance().getTelemetry().addData("target", ShooterPID.pidfController.getSetPoint());
-
-        FtcDashboard.getInstance().getTelemetry().update();
     }
 }

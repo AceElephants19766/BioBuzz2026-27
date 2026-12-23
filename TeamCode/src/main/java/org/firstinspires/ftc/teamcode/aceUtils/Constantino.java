@@ -23,6 +23,10 @@ public class Constantino {
     public static final Vector2d BLUE_POSITIVE_CELL_POS = new Vector2d(12.5, 16);
     public static final Vector2d BLUE_NEGATIVE_CELL_POS = new Vector2d(12.5, -16);
 
+
+//    public static final Pose2d BLUE_END_POSE = new Pose2d(54, -28, Math.toRadians(-90));
+//    public static final Pose2d RED_END_POSE = new Pose2d(-54, 28, Math.toRadians(-90));
+
     public static final double BLUE_ZERO_ANGLE = Math.toRadians(180);
     public static final double RED_ZERO_ANGLE = Math.toRadians(0);
 
@@ -33,7 +37,9 @@ public class Constantino {
 
     public enum BeginPose {
         BLUE_ACTIVE_CLOSE_TO_GARDEN(12, 61, 0),
-        RED_ACTIVE_CLOSE_TO_GARDEN(-12,-61, 180);
+        RED_ACTIVE_CLOSE_TO_GARDEN(-12,-61, 180),
+        BLUE_END_POSE(54, -28, -90),
+        RED_END_POSE(-54, 28, -90);
 
         private final Pose2d pose;
 

@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Tort;
 public class HoodTuning extends UpgradedOpMode {
 
     public HoodTuning() {
-        super(Constantino.Alliance.BLUE);
+        super(Constantino.Alliance.BLUE, false);
     }
 
     @Override

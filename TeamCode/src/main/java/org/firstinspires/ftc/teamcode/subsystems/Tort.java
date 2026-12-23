@@ -21,8 +21,8 @@ public class Tort extends SubsystemBase {
     private final double TURRET_MAX = 270;
     private final double OFFSET = 75.;
     public static final double DIVIDER = 4;
-    public static final double b = 0.065;
-    public static final double c = 0.0000665;
+    public static final double b = 0.0001;
+    public static final double c = 0.065;
 
 
     public static double TUNING_ANGLE = 0;
