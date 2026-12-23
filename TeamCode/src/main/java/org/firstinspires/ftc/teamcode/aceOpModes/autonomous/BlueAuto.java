@@ -16,6 +16,8 @@ import org.firstinspires.ftc.teamcode.commands.RampDown;
 import org.firstinspires.ftc.teamcode.commands.RampUp;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorDeactivate;
+import org.firstinspires.ftc.teamcode.commands.hoodCommands.GetHoodToAngleInterp;
+import org.firstinspires.ftc.teamcode.commands.hoodCommands.GetHoodToAngleInterpDefault;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeActivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeDeactivate;
 import org.firstinspires.ftc.teamcode.commands.shooterCommands.ShootCommand;
@@ -64,6 +66,7 @@ public class BlueAuto extends UpgradedOpMode {
                         new ParallelCommandGroup(
                                 new ShootCommand().withTimeout(4000),
                                 new TurretAlignToGoal(),
+                                new GetHoodToAngleInterp(),
 
 
                                 new SequentialCommandGroup(//why are you running//why you runnin fast
@@ -78,7 +81,7 @@ public class BlueAuto extends UpgradedOpMode {
                                 new IntakeActivate(),
                                 new ConveyorActivate(),
                                 new StopperStop()
-                        ).withTimeout(2500),
+                        ).withTimeout(5000),
 
                         new ParallelCommandGroup(
                                 new ConveyorDeactivate(),
@@ -90,6 +93,7 @@ public class BlueAuto extends UpgradedOpMode {
                         new ParallelCommandGroup(
                                 new ShootCommand().withTimeout(5000),
                                 new TurretAlignToGoal(),
+                                new GetHoodToAngleInterp(),
 
                                 new SequentialCommandGroup(
                                         new WaitCommand(2500),
@@ -116,6 +120,7 @@ public class BlueAuto extends UpgradedOpMode {
                         new ParallelCommandGroup(
                                 new ShootCommand().withTimeout(5000),
                                 new TurretAlignToGoal(),
+                                new GetHoodToAngleInterp(),
 
                                 new SequentialCommandGroup(
                                         new WaitCommand(3500),
