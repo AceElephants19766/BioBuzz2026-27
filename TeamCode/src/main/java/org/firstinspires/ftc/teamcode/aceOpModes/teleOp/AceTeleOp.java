@@ -25,6 +25,7 @@ import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorReverse;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeActivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeDeactivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeReverse;
+import org.firstinspires.ftc.teamcode.commands.shooterCommands.ShootCommand;
 import org.firstinspires.ftc.teamcode.commands.stopperCommands.StopperDontStop;
 import org.firstinspires.ftc.teamcode.commands.stopperCommands.StopperStop;
 import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
@@ -54,12 +55,7 @@ public abstract class AceTeleOp extends UpgradedOpMode {
         CommandScheduler.getInstance().setDefaultCommand(Tort.getInstance(), new TurretAlignToGoal());
 
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.X).toggleWhenPressed(
-                new ParallelCommandGroup(
-                        new ShooterGetToRPM(ShooterPID.SHOOTER_SPEED),
-                        new WaitUntilCommand(
-                                () -> ShooterPID.getInstance().getRPM() > (ShooterPID.SHOOTER_SPEED - ShooterPID.CLOSE_ENOUGH)
-                        ).andThen(new StopperDontStop())
-                ),
+                new ShootCommand(),
                 new StopperStop()
         );
 
