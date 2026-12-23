@@ -6,6 +6,6 @@ import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
 
 public class RampDown extends InstantCommand {
     public RampDown() {
-        super(() -> FlowerRamp.getInstance().setPosition(0));
+        super(() -> FlowerRamp.getInstance().setPosition(FlowerRamp.RAMP_DOWN));
     }
 }

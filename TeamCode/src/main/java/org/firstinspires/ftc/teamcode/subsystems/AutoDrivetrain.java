@@ -48,7 +48,7 @@ public class AutoDrivetrain extends SubsystemBase {
         return Math.sqrt(distanceSquared);
     }
 
-    public void resetIMU() {
+    public void resetFieldCentric() {
         offset = mecanumDrive.localizer.getPose().heading.toDouble();
     }
 
@@ -97,7 +97,6 @@ public class AutoDrivetrain extends SubsystemBase {
         FtcDashboard.getInstance().getTelemetry().addData("heading (deg)", Math.toDegrees(pose.heading.toDouble()));
         FtcDashboard.getInstance().getTelemetry().addData("radius", getRadius());
         FtcDashboard.getInstance().getTelemetry().addData("targetCell", Utils.getInstance().getTargetCell());
-        FtcDashboard.getInstance().getTelemetry().update();
 
         TelemetryPacket packet = new TelemetryPacket();
         packet.fieldOverlay().setStroke("#3F51B5");

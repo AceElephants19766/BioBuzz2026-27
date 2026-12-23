@@ -11,7 +11,7 @@ public class TuningServos extends CommandOpMode {
 
     @Override
     public void initialize() {
-        TURRET_SERVO = hardwareMap.get(Servo.class, "TURRET_SERVO");
+        TURRET_SERVO = hardwareMap.get(Servo.class, "STOPPER_SERVO");
     }
 
     @Override

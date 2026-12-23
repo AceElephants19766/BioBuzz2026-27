@@ -13,7 +13,7 @@ public class Stopper extends SubsystemBase {
     private final Servo stopperServo;
 
     public static final double STOP_POSITION = 0;
-    public static final double NOT_STOP_POSITION = 1;
+    public static final double NOT_STOP_POSITION = 0.2;
 
     public static Stopper getInstance() {
         if (instance == null) instance = new Stopper();
@@ -22,10 +22,10 @@ public class Stopper extends SubsystemBase {
 
     public Stopper() {
         stopperServo = Utils.getInstance().hardwareMap.get(Servo.class, Constantino.STOPPER_SERVO);
+        setPosition(STOP_POSITION);
     }
 
     public void setPosition(double position) {
         stopperServo.setPosition(position);
-
     }
 }

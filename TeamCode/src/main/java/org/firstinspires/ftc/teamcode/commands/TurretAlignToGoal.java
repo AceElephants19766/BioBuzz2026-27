@@ -41,7 +41,6 @@ public class TurretAlignToGoal extends RunCommand {
             FtcDashboard.getInstance().getTelemetry().addData(
                     "updatedCellX", updatedCellX
             );
-            FtcDashboard.getInstance().getTelemetry().update();
 
             Tort.getInstance().setAngle(turretAngle);
 

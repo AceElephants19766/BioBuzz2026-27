@@ -21,15 +21,15 @@ import org.firstinspires.ftc.teamcode.roadRunner.ActionCommand;
 import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
 
 @Autonomous
-public class FirstAutonomous extends UpgradedOpMode {
+public class BlueAuto extends UpgradedOpMode {
 
-    public FirstAutonomous() {
+    public BlueAuto() {
         super(Constantino.Alliance.BLUE);
     }
 
     @Override
     public void kojaInit() {
-        Constantino.BeginPose pose = Constantino.BeginPose.FIRST_POS;
+        Constantino.BeginPose pose = Constantino.BeginPose.BLUE_ACTIVE_CLOSE_TO_GARDEN;
         Utils.getInstance().initBeginPose(pose);
 
         Pose2d beginPose2 = new Pose2d(new Vector2d(58, 61), Math.toRadians(0));

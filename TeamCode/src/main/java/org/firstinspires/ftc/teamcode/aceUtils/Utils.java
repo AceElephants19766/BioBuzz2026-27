@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.aceUtils;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.VisuallyIdentifiableHardwareDevice;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -22,7 +21,7 @@ public class Utils {
     public Telemetry telemetry;
     public GamepadEx gamepadEx1, gamepadEx2;
     public Constantino.Alliance alliance;
-    public Constantino.BeginPose beginPose = Constantino.BeginPose.FIRST_POS;
+    public Constantino.BeginPose beginPose = Constantino.BeginPose.BLUE_ACTIVE_CLOSE_TO_GARDEN;
     public double zeroAngle;
 
     public void init(HardwareMap hardwareMap, Telemetry telemetry, Gamepad gamepad1, Gamepad gamepad2, Constantino.Alliance alliance) {

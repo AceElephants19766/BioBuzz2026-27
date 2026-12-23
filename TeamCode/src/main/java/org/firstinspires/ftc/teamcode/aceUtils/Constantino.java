@@ -32,8 +32,8 @@ public class Constantino {
     }
 
     public enum BeginPose {
-        FIRST_POS(12.5, 61, 0),
-        SECOND_POS(12.5, 61, 270);
+        BLUE_ACTIVE_CLOSE_TO_GARDEN(12, 61, 0),
+        RED_ACTIVE_CLOSE_TO_GARDEN(-12,-61, 180);
 
         private final Pose2d pose;
 

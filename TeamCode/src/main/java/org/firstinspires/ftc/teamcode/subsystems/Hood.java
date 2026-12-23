@@ -16,7 +16,7 @@ public class Hood extends SubsystemBase {
     private final Servo hood;
 
     public static final double MIN_POS = 0;
-    public static final double MAX_POS = 0.67;
+    public static final double MAX_POS = 0.6;
 
     public static double TUNING_POS = 0.2;
 
@@ -29,8 +29,8 @@ public class Hood extends SubsystemBase {
 
     public void setTable() {
         hoodTable = new InterpLUT();
-        hoodTable.add(42.3867, 0.69); //(in, servoVal)
-        hoodTable.add(74, 0.25);
+        hoodTable.add(30.176, 0.095);
+        hoodTable.add(71.931, 0.25); //(in, servoVal)
         hoodTable.createLUT();
     }
 
