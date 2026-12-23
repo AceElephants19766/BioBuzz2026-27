@@ -20,6 +20,7 @@ import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorDeactivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeActivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeDeactivate;
+import org.firstinspires.ftc.teamcode.commands.shooterCommands.ShootCommand;
 import org.firstinspires.ftc.teamcode.commands.stopperCommands.StopperStop;
 import org.firstinspires.ftc.teamcode.roadRunner.ActionCommand;
 import org.firstinspires.ftc.teamcode.subsystems.AutoDrivetrain;
@@ -62,7 +63,7 @@ public class BlueAuto extends UpgradedOpMode {
                         new InstantCommand(),
 
                         new ParallelCommandGroup(
-                                new ShooterGetToRPM(2750).withTimeout(3000),
+                                new ShootCommand().withTimeout(3000),
 
                                 new SequentialCommandGroup(//why are you running//why you runnin fast
                                         new WaitCommand(1500),
@@ -86,7 +87,7 @@ public class BlueAuto extends UpgradedOpMode {
                         ),
 
                         new ParallelCommandGroup(
-                                new ShooterGetToRPM(2750).withTimeout(5000),
+                                new ShootCommand().withTimeout(5000),
 
                                 new SequentialCommandGroup(
                                         new WaitCommand(2500),
@@ -111,7 +112,7 @@ public class BlueAuto extends UpgradedOpMode {
                         ),
 
                         new ParallelCommandGroup(
-                                new ShooterGetToRPM(1500).withTimeout(5000),
+                                new ShootCommand().withTimeout(5000),
 
                                 new SequentialCommandGroup(
                                         new WaitCommand(3500),
