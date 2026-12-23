@@ -1,6 +1,9 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.roadrunner.Pose2d;
+import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
@@ -41,6 +44,35 @@ public class Tort extends SubsystemBase {
 
     public void setAngle(double angle) {
         setPosition(angleToServoValue(angle));
+    }
+
+    public static double align() {
+
+        Vector2d cellPose = Utils.getInstance().getTargetCell();
+
+        Pose2d pose = AutoDrivetrain.getInstance().getMecanumDrive().localizer.getPose();
+
+        double updatedCellX = cellPose.x + (cellPose.x - pose.position.x) / Tort.DIVIDER;
+
+        double absAngle = Math.atan2(
+                cellPose.y - pose.position.y,
+                updatedCellX - pose.position.x
+        );
+
+        double turretAngle = Math.toDegrees(
+                absAngle - pose.heading.toDouble()
+        );
+
+        turretAngle = (turretAngle >= 90) ? turretAngle - 360 : turretAngle;
+
+        FtcDashboard.getInstance().getTelemetry().addData(
+                "turretAlignToAngle", turretAngle
+        );
+        FtcDashboard.getInstance().getTelemetry().addData(
+                "updatedCellX", updatedCellX
+        );
+
+        return turretAngle;
     }
 
 }

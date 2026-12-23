@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.aceUtils.UpgradedOpMode;
 import org.firstinspires.ftc.teamcode.aceUtils.Utils;
 import org.firstinspires.ftc.teamcode.commands.HoodSetPosition;
 import org.firstinspires.ftc.teamcode.commands.ShooterGetToRPM;
-import org.firstinspires.ftc.teamcode.commands.TortGetToAngle;
+import org.firstinspires.ftc.teamcode.commands.tortCommands.TortGetToAngle;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorActivate;
 import org.firstinspires.ftc.teamcode.commands.conveyorCommands.ConveyorDeactivate;
 import org.firstinspires.ftc.teamcode.commands.intakeCommands.IntakeActivate;
@@ -44,7 +44,7 @@ public class HoodTuning extends UpgradedOpMode {
                 new IntakeActivate(), new IntakeDeactivate()
         );
         Utils.getInstance().gamepadEx1.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
-                new TortGetToAngle(Tort.TUNING_ANGLE)
+                new TortGetToAngle(() -> Tort.TUNING_ANGLE)
         );
     }
 }
