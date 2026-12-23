@@ -21,6 +21,9 @@ public class Tort extends SubsystemBase {
     private final double TURRET_MAX = 270;
     private final double OFFSET = 75.;
     public static final double DIVIDER = 4;
+    public static final double b = 0.065;
+    public static final double c = 0.0000665;
+
 
     public static double TUNING_ANGLE = 0;
 
@@ -52,7 +55,8 @@ public class Tort extends SubsystemBase {
 
         Pose2d pose = AutoDrivetrain.getInstance().getMecanumDrive().localizer.getPose();
 
-        double updatedCellX = cellPose.x + (cellPose.x - pose.position.x) / Tort.DIVIDER;
+//        double updatedCellX = cellPose.x + (cellPose.x - pose.position.x) / Tort.DIVIDER;
+        double updatedCellX = cellPose.x + b * Math.pow(cellPose.x - pose.position.x, 3) + c * (cellPose.x - pose.position.x);
 
         double absAngle = Math.atan2(
                 cellPose.y - pose.position.y,
