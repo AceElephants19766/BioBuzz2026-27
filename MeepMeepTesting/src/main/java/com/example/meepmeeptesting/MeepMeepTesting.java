@@ -23,22 +23,18 @@ public class MeepMeepTesting {
 
         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(12, 61, Math.toRadians(0)))
                 .waitSeconds(5)
-                .setTangent(Math.toRadians(0))
-                        .splineToSplineHeading(new Pose2d(52, 24, Math.toRadians()))
-                .waitSeconds(0.1)
-                .lineToX(54)
+                .setTangent(Math.toRadians(270))
+                .splineToSplineHeading(new Pose2d(54, 24, Math.toRadians(0)), Math.toRadians(-45))
                 .waitSeconds(3)
-                /*.lineToX(45)
-                .strafeToLinearHeading(new Vector2d(36, -56), Math.toRadians(270))
+                .setTangent(Math.toRadians(180))
+                .splineToConstantHeading(new Vector2d(43, -5), Math.toRadians(270))
+                .setTangent(Math.toRadians(270))
+                .splineToSplineHeading(new Pose2d(42, -52, Math.toRadians(270)), Math.toRadians(270))
                 .waitSeconds(3)
-                .strafeTo(new Vector2d(24, -30))
-                .waitSeconds(0.1)*/
-                        .setTangent(Math.toRadians(180))
-                        .splineToConstantHeading(new Vector2d(43, -5), Math.toRadians(270))
-                        .setTangent(Math.toRadians(270))
-                        .splineToSplineHeading(new Pose2d(24, -54, Math.toRadians(270)), Math.toRadians(270))
-                .waitSeconds(3)
-                .strafeTo(new Vector2d(56, -48))
+                .setTangent(Math.toRadians(90))
+                .splineToConstantHeading(new Vector2d(24, -54), Math.toRadians(270))
+                .setTangent(Math.toRadians(90))
+                .splineToConstantHeading(new Vector2d(54, -28), Math.toRadians(0))
                 .build());
 
         Image customField = null;
